@@ -1,19 +1,25 @@
+# Pinned to the environment used for the published results (Python 3.13.1).
+# Exact versions matter here: the kernel density estimates and the DGSA bootstrap
+# are sensitive to library changes, so a >= range does not reproduce the numbers.
+# To run with a newer stack, relax these, but expect small differences in the
+# reported estimates.
+
 # --- Core scientific stack ---
-numpy>=2.1
-pandas>=2.3
-matplotlib>=3.9
-scipy>=1.14
-scikit-learn>=1.6
-statsmodels>=0.14.2
+numpy==2.3.4
+pandas==2.3.3
+matplotlib==3.10.7
+scipy==1.16.3
+scikit-learn==1.7.2
+statsmodels==0.14.5
 
 # --- Utility & progress ---
-tqdm>=4.66
-joblib>=1.4
+tqdm==4.67.1
+joblib==1.5.2
 
 # --- Visualization ---
-seaborn>=0.13
-plotly>=5.24  # optional interactive plots
+seaborn==0.13.2
+plotly==6.3.1  # optional interactive plots
 
 # --- Jupyter environment ---
-ipykernel>=6.29
-jupyter>=1.0
+ipykernel==7.1.0
+jupyter==1.1.1

@@ -13,3 +13,30 @@ __pycache__/
 venv/
 .vscode/
 data/real_paper_data/
+data/reconstructed_IS/
+
+# Word lock files, editor temporaries, scratch
+~$*
+.~lock.*#
+*.tmp
+_to_delete/
+
+# Manuscript versions. This repository is the code archive that Zenodo
+# publishes; the .docx and .pdf versions are 428 MB across 64 files and are
+# kept out of git history. The submitted copies live in docs/Revision_submission*.
+docs/*.docx
+docs/*.pdf
+docs/Revision_submission/
+# the trailing /* matters: git does not descend into an ignored directory, so a
+# negation inside one is never reached
+docs/Revision_submission_oct_2026/*
+# except the decision letter, which is the brief for the whole revision
+!docs/Revision_submission_oct_2026/editor_submission_response.pdf
+
+# 310 MB of MRST validation output, reproducible from the scripts
+notebooks/mrst_validation/
+
+# Score caches derived from the 9,993-member reference ensemble, which is
+# proprietary and not released. Rebuildable from the pipeline; see TESTS_LOG.md.
+notebooks/pool_scores_275.npy
+notebooks/pool_h2_scores.npy
