@@ -30,8 +30,22 @@ docs/Revision_submission/
 # the trailing /* matters: git does not descend into an ignored directory, so a
 # negation inside one is never reached
 docs/Revision_submission_oct_2026/*
-# except the decision letter, which is the brief for the whole revision
-!docs/Revision_submission_oct_2026/editor_submission_response.pdf
+
+# Nothing about the submission process is published. This repository is the code
+# archive. The decision letter carries three reviewer reports verbatim and is
+# confidential; it was un-ignored here once, which would have put it on GitHub on
+# any `git add -A`. The working notes, the build tooling and the session files are
+# the manuscript's, not the method's.
+docs/
+tools/
+CLAUDE.md
+SESSION_HANDOFF.md
+revision_plan.md
+RELEASE_CHECKLIST_v2.md
+TESTS_LOG.md
+
+# build artefacts
+*.egg-info/
 
 # 310 MB of MRST validation output, reproducible from the scripts
 notebooks/mrst_validation/

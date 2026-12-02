@@ -134,12 +134,14 @@ and importance sampling.**
 An initial batch of realizations **m⁽ˡ⁾** is drawn and forward simulated to give the
 prediction variables **h⁽ˡ⁾**. From those come the running estimate **p̂ₙ** and its
 Chebyshev-scaled band. If the band has not crossed the risk threshold **p_risk** and more
-naïve simulations (**L_add**) are not affordable, the IS branch builds a proposal
-**g(m)** on the leakage-prone region (**h₁⁽ˡ⁾ = 1**). Draws from it are reweighted onto the
-prior. The importance weights use the defensive mixture g′ = αf + (1−α)g over the pooled
-naïve and IS sample (Eq. 12 in the paper); the effective sample size, standard error and
-combined estimate are computed over that pooled sample (Eqs. 16, 17 and 27); and a
-batch-size feasibility rule gates the IS branch.
+naïve simulations (**L_add**) are not affordable, the IS branch builds a proposal **g(m)**
+on the leakage-prone region (**h₁⁽ˡ⁾ = 1**). Draws from it are reweighted onto the prior.
+The weights are then audited with four reference-free diagnostics, and a failed check
+returns the workflow to the proposal. The importance weights use the defensive mixture g′
+= αf + (1−α)g over the pooled naïve and IS sample, which bounds them above by 1/α (Eq. 12
+in the paper); the effective sample size, standard error and combined estimate are
+computed over that pooled sample (Eqs. 16, 17 and 27); and the batch-size design rule
+gates the IS branch.
 
 ---
 
