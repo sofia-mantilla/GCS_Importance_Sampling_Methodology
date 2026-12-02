@@ -55,7 +55,7 @@ results are shipped instead, so the published summaries can be checked arithmeti
 | Table 2, combined cost 2,690 | `notebooks/stress_test_results/t9_certification.csv` | median of `n_cert_incl_pilot` over the rows with a finite value at `k = 300` |
 | Table 2, naïve 4,336 and Wilson 833 | — | closed form: `κ²p(1−p)/(p_risk−p)²` and the `z²` equivalent, at the evaluation-sample rate p = 0.028667 |
 | Table 3 | — | arithmetic on Table 2 |
-| Replication distributions (Fig. 8a) | `t9_certification.csv`, `t1_coverage.csv`, `t2_bound_comparison.csv` | speed-up = 4,336 / `n_cert_incl_pilot` |
+| Replication distributions (Fig. 8) | `t9_certification.csv`, `t1_coverage.csv`, `t2_bound_comparison.csv` | speed-up = 4,336 / `n_cert_incl_pilot` |
 | Self-normalised vs unnormalised bias | `t5_snis_bias.csv` | `rel_bias_snis`, `rel_bias_unnorm` |
 | Reference-free weight identity | `t3_weight_identity.csv` | `abs_dev` is \|E_f[g′/f] − 1\| |
 | Disjoint-evaluation check | `t4_split_pool.csv` | `speedup_orig` vs `speedup_disjoint` |

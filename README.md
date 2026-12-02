@@ -12,10 +12,13 @@
 > fresh out-of-sample MRST batches (protocol and results in the paper's Appendix C). The canonical workflow is `Final_Script_after_IS_Simulation_CORRECTED.ipynb`
 > together with `revision_tools.py`; the v1 notebook is retained for archival completeness
 > and its analysis is superseded by this version.
-> Headline results: the 95% certification guarantee was never violated across 25
-> independent replicates and 6 fresh out-of-sample MRST validation batches; the typical
-> certification-cost advantage over naïve Monte Carlo is **≈1.5–2×** at the studied risk
-> margin, growing as the margin tightens or the event becomes rarer.
+> Headline results: the 95% Chebyshev interval contained the reference in all 67 of the
+> 76 initial batches that held enough failures to fit a proposal, and the six fresh
+> out-of-sample MRST batches covered it within their bootstrap intervals. The
+> certification cost is **≈1.5–2×** lower than naïve Monte Carlo at the studied risk
+> margin. The number of simulations saved grows as the margin tightens, though the ratio
+> itself is largely margin independent. The intervals are empirical: no error rate is
+> proved for the estimator as implemented.
 > See `RELEASE_NOTES_v2.md` for the changelog and the paper for details.
 
 ---
@@ -159,14 +162,14 @@ These realizations are the **inputs** to MRST flow simulations that produce leak
 
 ## 📉 Results and Comparison
 
-Across 25 independent replicates, the combined naïve+IS estimator certifies the leakage probability below the risk threshold with a median **≈1.6×** lower total simulation cost than naïve Monte Carlo (≈1.5–2× band; up to ≈3× for favourable batches), with the 95% certification guarantee never violated. The figure below shows the running-mean comparison for the anchor configuration (`figures/Fig4_corrected.png`); the originally archived `figures/Fig_5.png` reflects the v1 analysis and is superseded.
+Across 67 replicate batches at three pilot sizes, the combined naïve+IS estimator reaches the certification criterion at a median cost **1.61×** lower than naïve Monte Carlo at L₀ = 300 and **1.72×** lower at L₀ = 500, taken over the replicates that certify. The 95% Chebyshev interval contained the reference in all 67. The figure below shows the running-mean comparison for the anchor configuration (`figures/Fig4_corrected.png`); the originally archived `figures/Fig_5.png` reflects the v1 analysis and is superseded.
 
 <p align="center">
   <img src="figures/Fig4_corrected.png" alt="Corrected comparison of NMC and combined naive+IS convergence" width="950"/>
 </p>
 
-**Figure 3 (cf. Fig. 8b in the paper). Convergence of naïve Monte Carlo vs the combined naïve+IS estimator with Chebyshev confidence bands (anchor configuration).**
-The combined estimator reaches the tolerance at n ≈ 1,415 versus n ≈ 4,241 for naïve MC in this favourable single run, quoted only as an anchor; the replicate-median advantage is ≈1.5–2× at the studied margin.
+**Figure 3. Convergence of naïve Monte Carlo and the combined naïve+IS estimator with Chebyshev bands (anchor configuration).**
+Under the single Chebyshev rule the anchor batch does not certify within its 600 runs, so no speed-up is quoted for it. The replicate-median advantage is ≈1.5–2× at the studied margin.
 
 ---
 

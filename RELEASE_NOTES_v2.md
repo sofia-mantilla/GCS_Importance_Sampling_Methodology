@@ -39,7 +39,8 @@ All results of the revised paper are produced with this version.
   fixed seeds.
 
 **Headline numbers (v2)**
-- Certification guarantee: never violated in 25 replicates (67 replicate-configurations)
+- Coverage: the 95% Chebyshev interval contained the reference in all 67 successful
+  replicate configurations. The interval is empirical and no error rate is proved
   and 6 fresh out-of-sample MRST validation batches (299/300 fresh runs completed).
 - Typical certification-cost advantage at the studied margin: ≈1.6× median (≈1.5–2×
   band; up to ≈3× for favourable single batches, quoted only as anchors).
